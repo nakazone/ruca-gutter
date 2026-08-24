@@ -1,0 +1,75 @@
+import { FAQS, SERVICE_CITIES, SITE } from "@/lib/site";
+
+export function JsonLd() {
+  const business = {
+    "@context": "https://schema.org",
+    "@type": ["RoofingContractor", "LocalBusiness"],
+    name: SITE.name,
+    url: SITE.url,
+    telephone: SITE.phoneHref.replace("tel:", ""),
+    email: SITE.email,
+    image: `${SITE.url}/logo-white.png`,
+    description:
+      "Professional gutter cleaning from a licensed roofing contractor serving Lakewood, Aurora, Littleton, and the Denver metro. Every cleaning includes a roof-edge, flashing, and fascia visual check.",
+    areaServed: [
+      {
+        "@type": "AdministrativeArea",
+        name: "Denver metropolitan area, Colorado",
+      },
+      ...SERVICE_CITIES.map((city) => ({
+        "@type": "City",
+        name: `${city}, Colorado`,
+      })),
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Denver",
+      addressRegion: SITE.address.region,
+      addressCountry: SITE.address.country,
+    },
+    sameAs: [SITE.social.facebook, SITE.social.instagram],
+    slogan: SITE.tagline,
+    priceRange: "$$",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Gutter cleaning services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Residential gutter cleaning",
+            description:
+              "Full debris removal, downspout flush-test, and roof-edge / fascia visual inspection.",
+          },
+        },
+      ],
+    },
+  };
+
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }}
+      />
+    </>
+  );
+}
